@@ -1,0 +1,153 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr 3fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 10px;
+}
+.header{
+    grid-row: 1/2;
+    grid-column: 1/-1;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.popup-form{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+  display: none; /* Hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Ensure it's on top */
+}
+
+.form-inner{
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    max-width: 500px;
+   
+    height: 300px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding: 10px;
+  height: auto; /* remove forced 100% height */
+}
+
+form p {
+  display: contents; /* lets label and input follow the grid */
+}
+
+form .form-buttons {
+  grid-column: 1 / -1; /* buttons span across the whole form */
+  display: flex;
+  justify-content: space-between;
+
+}
+
+
+.card-container{
+    grid-row: 2/-1;
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    background-color: #959fc6;
+    ;
+    padding: 10px;
+}.card {
+  background: #bcd4e1; /* softer wheat tone */
+  border-radius: 12px;
+  padding: 16px;
+  width: 220px;
+  min-height: 260px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+
+.card p {
+  color: #333;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card button {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+
+/* Read toggle button */
+.read-btn {
+  background-color: #0a7f24;
+  color: white;
+}
+
+/* Delete button */
+.delete-btn {
+  background-color: #be1313;
+  color: white;
+}
+
+.card button:hover {
+  opacity: 0.85;
+}
+
+button{
+    padding: 10px;
+    border-radius: 10px;
+}
