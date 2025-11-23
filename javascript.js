@@ -24,51 +24,45 @@ Display
 
    
 */
-
-const myLibrary = [];
-const cardContainer = document.querySelector(".card-container");
-
-function Book(title, author, pageCount, wasRead) {
-  if (!new.target) {
-    throw Error("Need the new constructor when creating Book objects.");
+class myLibrary{
+  constructor(){
+    this.library = [];
   }
-  this.uuid = crypto.randomUUID();
-  this.title = title;
-  this.author = author;
-  this.pageCount = pageCount;
-  this.wasRead = wasRead || false;
-}
 
-Book.prototype.toggleRead = function () {
-  this.wasRead = !this.wasRead;
+  getLibrary(){
+    return this.library;
+  }
+
+  addBook(title, author, pageCount, wasRead) {
+    const newBook = {
+      uuid: crypto.randomUUID(),
+      title: title,
+      author: author,
+      pageCount: pageCount,
+      wasRead: wasRead 
+    }
+
+    this.library.push(newBook);
+    this.createBookCard(newBook);
+  }
+
+  removeBook(book){
+    const id = book.uuid;
+
+    const indextoDelete = this.library.findIndex((entry) => entry.uuid === id);
+
+    if(indextoDelete !== -1){
+      this.library.splice(indextoDelete, 1);
+    }
+
+    alert(`Deleted the book, ${book.title}, from the library`);
+  }
+
+  toggleRead(book) {
+    book.wasRead = !book.wasRead
 };
 
-
-function addBook(title, author, pageCount, wasRead) {
-  const newBook = new Book(title, author, pageCount, wasRead);
-
-  myLibrary.push(newBook);
-  createBookCard(newBook);
-}
-
-function removeBook(book) {
-  const id = book.uuid;
-
-  const indextoDelete = myLibrary.findIndex((book) => book.uuid === id);
-
-  if (indextoDelete !== -1) {
-    myLibrary.splice(indextoDelete, 1);
-  }
-
-  alert(`Deleted the book, ${book.title}, from the library`);
-}
-
-addBook("It", "Stephen", 12, false);
-addBook("There", "Top", 121, true);
-
-
-
-function createBookCard(book){
+  createBookCard(book){
   const card = document.createElement("div");
   card.classList.add("card");
 
@@ -93,7 +87,7 @@ function createBookCard(book){
   readStatus.textContent = book.wasRead ? "Completed" : "Incomplete";
 
   readButton.addEventListener("click", () => {
-    book.toggleRead();
+    this.toggleRead(book);
     readStatus.textContent = book.wasRead ? "Completed" : "Incomplete";
   });
   const deleteButton = document.createElement("button");
@@ -101,7 +95,7 @@ function createBookCard(book){
   deleteButton.textContent = "Delete";
 
   deleteButton.addEventListener("click", () => {
-    removeBook(book);
+    this.removeBook(book);
     card.remove();
   });
 
@@ -122,10 +116,15 @@ function createBookCard(book){
 
   card.append(buttonContainer);
 
-  cardContainer.append(card);    
+  cardContainer.append(card);
+  }
 }
-  
 
+const cardContainer = document.querySelector(".card-container");
+const library = new myLibrary();
+
+library.addBook("It", "Stephen", 12, false);
+library.addBook("There", "Top", 121, true);
 
 /* Form Logic */
 const openFormBtn = document.querySelector(".open-form");
@@ -140,8 +139,9 @@ function processFormData() {
   const pageNum = document.getElementById("numOfPages").value;
   const userRead = document.getElementById("isRead").checked;
 
-  addBook(bookTitle, authorName, pageNum, userRead);
-  console.log(myLibrary);
+  
+  library.addBook(bookTitle, authorName, pageNum, userRead);
+  console.log(library.getLibrary());
 }
 
 function openForm() {
@@ -162,6 +162,6 @@ closeFormBtn.addEventListener("click", () => {
 form.addEventListener("submit", (e) => {
   e.preventDefault(); // stop page reload
   processFormData();
-  form.reset(); 
-  closeForm(); 
+  form.reset();
+  closeForm();
 });
